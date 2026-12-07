@@ -287,6 +287,108 @@
         { id: 'st2', x: 1540, y: 175, patrolMinX: 1490, patrolMaxX: 1650, speed: 105 }
       ]
     },
+
+    // =========================================================================
+    // LEVEL 3: THE TIDAL OBSERVATORY (HARD)
+    // =========================================================================
+    {
+      id: 3,
+      name: 'The Tidal Observatory',
+      difficulty: 'HARD',
+      subtitle: 'Master beam splitters, changing tides, and the celestial clock',
+      relicName: 'Astral Crystals',
+      worldW: 1850,
+      worldH: 840,
+      spawn: { x: 85, y: 470 },
+      unlockedAbilities: ['pulse', 'dash', 'vision'],
+      sunConfig: {
+        baseOffset: 0,
+        swing: 5,
+        period: 28,
+        eclipseEnabled: true,
+        eclipseEvery: 20,
+        eclipseDuration: 6.5
+      },
+      tideConfig: {
+        enabled: true,
+        lowY: 745,
+        highY: 595,
+        period: 22
+      },
+      countdownOnPhase: {
+        triggerAfterLitCount: 2,
+        seconds: 55
+      },
+      celestialClock: { x: 925, y: 165, radius: 54 },
+      storyIntro: {
+        speaker: 'Observatory Log',
+        text: 'Activate Receivers 1 → 2 → 3 → 4 in sequence! Watch the Ebb Tide for the lower pier and the Eclipse Window for Receiver #4!'
+      },
+      storyOutro: 'The Celestial Clock aligns! A golden beam pierces the clouds, revealing the floating Final Eclipse Temple.',
+      gate: { x: 1715, y: 458, w: 66, h: 92 },
+      floatingIslands: [
+        { x: 160, y: 120, w: 160, h: 32 },
+        { x: 1490, y: 125, w: 160, h: 32 }
+      ],
+      platforms: [
+        // Grand Observatory Decks aligned at y=530
+        { x: 0, y: 530, w: 360, h: 36, blocksLight: true, kind: 'temple' },
+        { x: 440, y: 530, w: 320, h: 26, blocksLight: false, kind: 'temple' },
+        { x: 460, y: 375, w: 200, h: 24, blocksLight: false, kind: 'floating_island' },
+        { x: 740, y: 420, w: 140, h: 22, blocksLight: false, kind: 'crystal' },
+        { x: 860, y: 530, w: 300, h: 26, blocksLight: false, kind: 'temple' },
+        { x: 820, y: 620, w: 120, h: 22, blocksLight: false, kind: 'narrow' },
+        { x: 920, y: 310, w: 210, h: 24, blocksLight: false, kind: 'high_alt' },
+        // Tidal Lower Pier (submerged during Flood Tide)
+        { x: 920, y: 700, w: 460, h: 34, blocksLight: false, kind: 'tidal_pier' },
+        // Moving observatory bridge
+        { x: 1210, y: 485, w: 145, h: 24, blocksLight: false, kind: 'moving', moveX: 65, speed: 1.2 },
+        // Right balcony & Far-East Mirror terrace
+        { x: 1450, y: 550, w: 390, h: 40, blocksLight: true, kind: 'temple' },
+        { x: 1600, y: 410, w: 200, h: 24, blocksLight: false, kind: 'floating_island' },
+        // Ocean seabed
+        { x: 0, y: 790, w: 1850, h: 50, blocksLight: true, kind: 'seabed' }
+      ],
+      sources: [
+        { id: 's1', x: 240, y: 95, angle: 90, fixedAngle: false, intensity: 1.0 },
+        { id: 's2', x: 1700, y: 95, angle: 90, fixedAngle: false, intensity: 1.0 }
+      ],
+      mirrors: [
+        { id: 'm1', x: 240, y: 506, angle: 0, stepDeg: 45, length: 62, type: 'mirror', label: 'West Balcony Mirror' },
+        { id: 's1_split', x: 620, y: 506, angle: 45, stepDeg: 45, length: 62, type: 'splitter', label: 'Prism Beam Splitter' },
+        { id: 'm2', x: 1020, y: 506, angle: 90, stepDeg: 45, length: 62, type: 'mirror', label: 'Tidal Relay Mirror' },
+        { id: 'm3', x: 1020, y: 676, angle: 0, stepDeg: 45, length: 60, type: 'mirror', label: 'Ebb Tide Mirror', tidalRide: true },
+        { id: 'm4', x: 1020, y: 286, angle: 0, stepDeg: 45, length: 60, type: 'mirror', label: 'Upper Astrolabe Mirror' },
+        { id: 'm5', x: 1700, y: 386, angle: 0, stepDeg: 45, length: 62, type: 'mirror', label: 'East Observatory Mirror' }
+      ],
+      umbraZones: [
+        { id: 'u1', x: 760, y: 300, w: 90, h: 105 }
+      ],
+      penumbraZones: [
+        { id: 'p1', x: 1185, y: 315, w: 90, h: 55 }
+      ],
+      crystalObstacles: [
+        { id: 'co1', x: 1580, y: 445, w: 34, h: 65, movingY: 45, speed: 1.4 }
+      ],
+      darkZones: [],
+      collectors: [
+        { id: 'c1', targetType: 'crystal', order: 1, x: 620, y: 245, baseX: 620, baseY: 245, moveX: 0, moveY: 0, speed: 0, radius: 22, latch: true, chargeTime: 0.35, label: 'Receiver I (Crystal)' },
+        { id: 'c2', targetType: 'solar', order: 2, x: 1310, y: 676, baseX: 1310, baseY: 676, moveX: 0, moveY: 0, speed: 0, radius: 28, latch: true, chargeTime: 0.35, label: 'Receiver II (Tidal Solar)' },
+        { id: 'c3', targetType: 'moving', order: 3, x: 1260, y: 286, baseX: 1260, baseY: 286, moveX: 35, moveY: 22, curved: true, speed: 1.4, radius: 26, latch: true, chargeTime: 0.35, label: 'Receiver III (Moving)' },
+        { id: 'c4', targetType: 'eclipse', order: 4, x: 1500, y: 386, baseX: 1500, baseY: 386, moveX: 25, moveY: 20, curved: true, speed: 1.5, radius: 26, latch: true, chargeTime: 0.35, label: 'Receiver IV (Eclipse)' }
+      ],
+      collectibles: [
+        { id: 'k1', type: 'crystal', x: 540, y: 330 },
+        { id: 'k2', type: 'crystal', x: 1180, y: 655 },
+        { id: 'k3', type: 'crystal', x: 1030, y: 250 },
+        { id: 'k4', type: 'crystal', x: 1580, y: 345 },
+        { id: 'l1', type: 'leaf', x: 300, y: 485 },
+        { id: 'l2', type: 'leaf', x: 1270, y: 435 },
+        { id: 'o1', type: 'orb', x: 960, y: 475 },
+        { id: 'rb1', type: 'rainbow', x: 1345, y: 655 }
+      ],
+      stalkers: []
+    },
   ];
   function getLevelList(){return LEVEL_DEFS.map(l=>({id:l.id,name:l.name,difficulty:l.difficulty,subtitle:l.subtitle}));}
   function createLevelInstance(id){return cloneLevelData(LEVEL_DEFS.find(l=>l.id===id)||LEVEL_DEFS[0]);}
