@@ -123,6 +123,328 @@
             <p class="panel-subtitle">Master light, shadow, tides, and ancient mirrors</p>
           </div>
           <button id="btn-instructions-back" class="btn btn-ghost">← Back</button>
+        </div>
+
+        <div class="codex-grid">
+          <div class="codex-card">
+            <h3>⌨ Desktop Controls</h3>
+            <ul>
+              <li><strong>A / D</strong> or <strong>← / →</strong>: Move Sun Guardian</li>
+              <li><strong>W / ↑ / Space</strong>: Jump (Double-tap on ledges)</li>
+              <li><strong>Mouse Click</strong> or <strong>E</strong>: Select nearest mirror / Interact</li>
+              <li><strong>Q / R</strong> (or On-screen Arrows): Rotate selected mirror ±45° (or fine-tune)</li>
+              <li><strong>F</strong>: Activate equipped Special Ability</li>
+              <li><strong>1 / 2 / 3 / 4</strong>: Switch &amp; trigger unlocked abilities</li>
+              <li><strong>P / Esc</strong>: Pause game</li>
+            </ul>
+          </div>
+
+          <div class="codex-card">
+            <h3>☀ Heliostat &amp; Light Mechanics</h3>
+            <ul>
+              <li><strong>Heliostat Mirrors</strong>: Reflect incoming sunlight accurately based on mirror angle.</li>
+              <li><strong>Beam Splitters</strong>: Crystal prisms that split one beam into two directional rays.</li>
+              <li><strong>Umbra Zones</strong>: Deep darkness that completely blocks sunlight beams.</li>
+              <li><strong>Penumbra Zones</strong>: Partial shadow that dims beam intensity to 50%.</li>
+              <li><strong>Sunlight Windows</strong>: The solar clock shifts sun angles across Dawn, Noon, Dusk &amp; Eclipse.</li>
+            </ul>
+          </div>
+
+          <div class="codex-card">
+            <h3>✨ Guardian Abilities</h3>
+            <ul>
+              <li><strong>1. Light Pulse</strong> (Lv.1+): Reveals hidden mirrors &amp; pushes back shadow stalkers.</li>
+              <li><strong>2. Solar Dash</strong> (Lv.2+): Burst forward across dangerous shadow zones safely.</li>
+              <li><strong>3. Mirror Vision</strong> (Lv.3+): Projects dotted preview trajectories from all mirrors.</li>
+              <li><strong>4. Eclipse Shield</strong> (Lv.4): Generates a golden barrier blocking shadow attacks.</li>
+            </ul>
+          </div>
+
+          <div class="codex-card">
+            <h3>💎 Collectibles &amp; Rewards</h3>
+            <ul>
+              <li><strong>Sun Crystals / Seeds / Fragments</strong>: Primary regional light relics.</li>
+              <li><strong>Golden Leaves</strong>: Bonus mastery points scattered on high/hidden ledges.</li>
+              <li><strong>Solar Orbs</strong>: Instantly recharge Solar Energy &amp; ability cooldowns.</li>
+              <li><strong>Ancient Runes &amp; Rainbow Fragments</strong>: Unlock secret alcoves &amp; rare medals.</li>
+              <li><strong>Combo Bonus</strong>: Align puzzles smoothly without taking shadow damage!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section id="screen-settings" class="screen">
+      <div class="panel-narrow">
+        <div class="panel-header">
+          <h2>Settings</h2>
+          <button id="btn-settings-back" class="btn btn-ghost">← Back</button>
+        </div>
+
+        <div class="settings-list">
+          <div class="setting-row">
+            <label for="opt-music">Ambient Music Volume</label>
+            <input id="opt-music" type="range" min="0" max="100" value="65" />
+          </div>
+          <div class="setting-row">
+            <label for="opt-sfx">Sound Effects Volume</label>
+            <input id="opt-sfx" type="range" min="0" max="100" value="80" />
+          </div>
+          <div class="setting-row">
+            <label for="opt-particles">High Visual Particles</label>
+            <input id="opt-particles" type="checkbox" checked />
+          </div>
+          <div class="setting-row">
+            <label for="opt-angles">Show Mirror Angle Guides</label>
+            <input id="opt-angles" type="checkbox" checked />
+          </div>
+          <div class="setting-row">
+            <label for="opt-touch">Force On-Screen Touch Controls</label>
+            <input id="opt-touch" type="checkbox" />
+          </div>
+          <div class="setting-row">
+            <label for="opt-unlock-all">Unlock All Levels (Explorer Mode)</label>
+            <input id="opt-unlock-all" type="checkbox" />
+          </div>
+          <div class="setting-actions">
+            <button id="btn-reset-save" class="btn btn-danger">Reset Progress</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= IN-GAME HUD ================= -->
+    <div id="hud" class="hud hidden">
+      <!-- Top Area -->
+      <div class="hud-header-stack">
+        <div class="hud-top">
+          <div class="hud-left">
+            <div class="hud-card level-pill">
+              <span id="hud-level-tag" class="tag">LEVEL 1</span>
+              <span id="hud-level-name" class="level-title">The Golden Garden</span>
+            </div>
+
+            <div class="hud-card solar-meter-card">
+              <div class="meter-header">
+                <span>Solar Energy</span>
+                <span id="hud-energy-val">100%</span>
+              </div>
+              <div class="meter-track">
+                <div id="hud-energy-bar" class="meter-fill"></div>
+              </div>
+            </div>
+
+            <div class="hud-card collectibles-card">
+              <span title="Primary Relics">💎 <strong id="hud-crystals">0/5</strong></span>
+              <span title="Golden Leaves">🍂 <strong id="hud-leaves">0</strong></span>
+              <span title="Rainbow Fragments">🌈 <strong id="hud-rainbows">0</strong></span>
+              <span title="Combo Multiplier">⚡ <strong id="hud-combo">x1</strong></span>
+            </div>
+          </div>
+
+          <div class="hud-center">
+            <div class="hud-card solar-clock-card">
+              <canvas id="solar-clock-canvas" width="44" height="44"></canvas>
+              <div class="clock-info">
+                <div id="hud-sun-phase" class="clock-phase">Midday Sun</div>
+                <div id="hud-sun-intensity" class="clock-intensity">Intensity: 100%</div>
+              </div>
+            </div>
+
+            <div id="hud-tide-card" class="hud-card tide-card hidden">
+              <span class="tide-icon">🌊</span>
+              <div class="clock-info">
+                <div id="hud-tide-state" class="clock-phase">Ebb Tide</div>
+                <div id="hud-tide-level" class="clock-intensity">Lower paths open</div>
+              </div>
+            </div>
+
+            <div id="hud-timer-card" class="hud-card timer-card hidden">
+              <span>⏱</span>
+              <strong id="hud-timer-val">00:45</strong>
+            </div>
+          </div>
+
+          <div class="hud-right">
+            <button id="btn-hud-restart" class="hud-icon-btn" title="Restart Level">↻</button>
+            <button id="btn-hud-mute" class="hud-icon-btn" title="Toggle Audio">🔊</button>
+            <button id="btn-hud-pause" class="hud-icon-btn" title="Pause (P / Esc)">⏸</button>
+          </div>
+        </div>
+
+        <!-- Second Row: Objective + Story Banner + Boss Bar (no overlap!) -->
+        <div class="hud-subbar">
+          <div id="hud-objective-box" class="hud-card objective-box">
+            <div class="obj-label">OBJECTIVE</div>
+            <div id="hud-objective-text" class="obj-text">Align mirrors to activate 3 solar collectors</div>
+          </div>
+
+          <div id="hud-story-banner" class="story-banner hidden">
+            <div id="story-speaker" class="story-speaker">Ancient Guardian</div>
+            <div id="story-text" class="story-text">"Light does not disappear. Sometimes, it only needs the right direction."</div>
+          </div>
+
+          <div id="hud-boss-bar-wrap" class="hud-card boss-bar-wrap hidden">
+            <div class="meter-header">
+              <span class="boss-name">THE ECLIPSE GUARDIAN</span>
+              <span id="hud-boss-phase">Shield Integrity</span>
+            </div>
+            <div class="meter-track boss-track">
+              <div id="hud-boss-bar" class="meter-fill boss-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Ability & Mirror Bar -->
+      <div class="hud-bottom">
+        <div id="hud-abilities" class="abilities-bar">
+          <button class="ability-btn" data-ability="pulse" title="Light Pulse (1 / F)">
+            <span class="ab-key">1</span>
+            <span class="ab-icon">✴</span>
+            <span class="ab-name">Light Pulse</span>
+            <span class="ab-cd"></span>
+          </button>
+          <button class="ability-btn" data-ability="dash" title="Solar Dash (2 / F)">
+            <span class="ab-key">2</span>
+            <span class="ab-icon">⚡</span>
+            <span class="ab-name">Solar Dash</span>
+            <span class="ab-cd"></span>
+          </button>
+          <button class="ability-btn" data-ability="vision" title="Mirror Vision (3 / F)">
+            <span class="ab-key">3</span>
+            <span class="ab-icon">👁</span>
+            <span class="ab-name">Mirror Vision</span>
+            <span class="ab-cd"></span>
+          </button>
+          <button class="ability-btn" data-ability="shield" title="Eclipse Shield (4 / F)">
+            <span class="ab-key">4</span>
+            <span class="ab-icon">🛡</span>
+            <span class="ab-name">Eclipse Shield</span>
+            <span class="ab-cd"></span>
+          </button>
+        </div>
+
+        <div id="hud-mirror-panel" class="hud-card mirror-panel hidden">
+          <span id="mirror-panel-label">Mirror Selected</span>
+          <button id="btn-rot-ccw" class="rot-btn" title="Rotate Counter-Clockwise (Q)">↺ -45° (Q)</button>
+          <span id="mirror-angle-val" class="angle-badge">45°</span>
+          <button id="btn-rot-cw" class="rot-btn" title="Rotate Clockwise (R)">↻ +45° (R)</button>
+        </div>
+      </div>
+
+      <!-- Mobile Touch Controls -->
+      <div id="touch-controls" class="touch-controls hidden">
+        <div class="touch-left">
+          <button id="touch-left-btn" class="touch-btn">◀</button>
+          <button id="touch-right-btn" class="touch-btn">▶</button>
+        </div>
+        <div class="touch-right">
+          <button id="touch-rot-l" class="touch-btn small">↺</button>
+          <button id="touch-rot-r" class="touch-btn small">↻</button>
+          <button id="touch-interact" class="touch-btn small">E</button>
+          <button id="touch-ability" class="touch-btn accent">✦</button>
+          <button id="touch-jump" class="touch-btn jump">▲</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAUSE OVERLAY ================= -->
+    <div id="modal-pause" class="modal-overlay hidden">
+      <div class="modal-card">
+        <h2>Game Paused</h2>
+        <p class="modal-sub">The sun awaits your command, Guardian.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary">Resume</button>
+          <button id="btn-pause-restart" class="btn btn-secondary">Restart Level</button>
+          <button id="btn-pause-levels" class="btn btn-secondary">Level Select</button>
+          <button id="btn-pause-menu" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= LEVEL COMPLETE OVERLAY ================= -->
+    <div id="modal-complete" class="modal-overlay hidden">
+      <div class="modal-card complete-card">
+        <div class="complete-emblem">☀</div>
+        <h2 id="complete-title">Region Restored!</h2>
+        <p id="complete-story" class="modal-sub"></p>
+        <div id="complete-stars" class="stars-row">★★★</div>
+        <div class="stats-grid">
+          <div class="stat-item"><span>Time Taken</span><strong id="stat-time">01:20</strong></div>
+          <div class="stat-item"><span>Relics Found</span><strong id="stat-relics">5 / 5</strong></div>
+          <div class="stat-item"><span>Bonus Score</span><strong id="stat-score">1,250</strong></div>
+          <div class="stat-item"><span>Medal Earned</span><strong id="stat-medal">Gold Sun</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-next-level" class="btn btn-primary">Next Region →</button>
+          <button id="btn-complete-replay" class="btn btn-secondary">Replay Level</button>
+          <button id="btn-complete-menu" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= GAME OVER OVERLAY ================= -->
+    <div id="modal-gameover" class="modal-overlay hidden">
+      <div class="modal-card gameover-card">
+        <div class="eclipse-orb">🌑</div>
+        <h2>The Eclipse Prevails</h2>
+        <p id="gameover-reason" class="modal-sub">Your solar energy faded in the darkness.</p>
+        <div class="modal-actions">
+          <button id="btn-retry" class="btn btn-primary">Retry Level</button>
+          <button id="btn-gameover-levels" class="btn btn-secondary">Level Select</button>
+          <button id="btn-gameover-menu" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= FINAL ENDING CHOICE OVERLAY ================= -->
+    <div id="modal-ending-choice" class="modal-overlay hidden">
+      <div class="modal-card wide-modal">
+        <div class="complete-emblem">☀🌑</div>
+        <h2>The Truth of the First Guardian</h2>
+        <p class="modal-sub">
+          As the Master Heliostat ignites, the shadow armour shatters. The Eclipse Guardian was the
+          <strong>First Sun Guardian</strong>, who absorbed the original eclipse inside themselves to save Solaria centuries ago.
+          Now their strength fades. Choose the destiny of the Last Light:
+        </p>
+        <div class="ending-choices">
+          <button id="btn-ending-a" class="ending-choice-card">
+            <h3>Ending A — The Sun Returns</h3>
+            <p>Channel the Master Heliostat to purge the ancient eclipse completely, freeing the First Guardian and restoring eternal daylight to Solaria.</p>
+          </button>
+          <button id="btn-ending-b" class="ending-choice-card">
+            <h3>Ending B — The New Guardian</h3>
+            <p>Take the ancient solar mantle upon yourself, merging with the heliostat core to watch over Solaria forever as its immortal Sun Guardian.</p>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CINEMATIC ENDING OVERLAY ================= -->
+    <div id="modal-ending-cinematic" class="modal-overlay hidden">
+      <div class="modal-card wide-modal cinematic-card">
+        <canvas id="ending-canvas" width="680" height="240"></canvas>
+        <h2 id="ending-title">Ending A: The Sun Returns</h2>
+        <p id="ending-epilogue" class="modal-sub"></p>
+        <div id="ending-stats" class="stats-grid"></div>
+        <div class="modal-actions">
+          <button id="btn-ending-menu" class="btn btn-primary">Return to Main Menu</button>
+          <button id="btn-ending-levels" class="btn btn-secondary">Replay Any Region</button>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- Modular Game Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/raycaster.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
