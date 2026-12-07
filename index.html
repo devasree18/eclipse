@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Eclipse Heliostat: The Last Light</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Animated Menu Background Canvas -->
+    <canvas id="menu-bg-canvas"></canvas>
+
+    <!-- Main Game Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- ================= MAIN MENU ================= -->
+    <section id="screen-menu" class="screen active">
+      <div class="menu-container">
+        <div class="emblem-badge">G0963 • SOLARIA CHRONICLES</div>
+        <h1 class="game-title">
+          <span class="title-top">ECLIPSE HELIOSTAT</span>
+          <span class="title-sub">THE LAST LIGHT</span>
+        </h1>
+        <p class="menu-tagline">
+          Redirect the dying sun. Awaken ancient temples. Restore the island of Solaria before the final eclipse.
+        </p>
+
+        <div class="menu-buttons">
+          <button id="btn-new-game" class="btn btn-primary">
+            <span class="btn-icon">☀</span> New Game
+          </button>
+          <button id="btn-continue" class="btn btn-secondary" disabled>
+            <span class="btn-icon">▶</span> Continue <span id="continue-label" class="btn-sublabel"></span>
+          </button>
+          <button id="btn-level-select" class="btn btn-secondary">
+            <span class="btn-icon">🗺</span> Level Selection
+          </button>
+          <button id="btn-choose-hero" class="btn btn-secondary">
+            <span class="btn-icon">🧑</span> Guardian: <span id="menu-hero-label">Kai (Boy)</span>
+          </button>
+          <div class="menu-row">
+            <button id="btn-instructions" class="btn btn-ghost">Instructions</button>
+            <button id="btn-settings" class="btn btn-ghost">Settings</button>
+          </div>
+        </div>
+
+        <div id="menu-medals-summary" class="medals-strip"></div>
+      </div>
+    </section>
+
+    <!-- ================= CHARACTER SELECTION ================= -->
+    <section id="screen-character" class="screen">
+      <div class="panel-wide char-panel">
+        <div class="panel-header">
+          <div>
+  </div>
+</body>
+</html>
