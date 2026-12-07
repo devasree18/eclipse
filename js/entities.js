@@ -173,7 +173,109 @@
           playerCenterY >= dz.y && playerCenterY <= dz.y + dz.h
         ) {
           playerInDark = true;
-  const api = { Player, ParticleSystem, ShadowStalker };
-  if (typeof window !== "undefined") window.Entities = api;
-  if (typeof module !== "undefined") module.exports = api;
-})();
+          break;
+        }
+      }
+
+      const dist = Math.hypot(playerCenterX - this.x, playerCenterY - this.y);
+      if (playerInDark && dist < 420) {
+        this.chasing = true;
+        const dx = playerCenterX - this.x;
+        const dy = playerCenterY - this.y;
+        const d = Math.hypot(dx, dy) || 1;
+        this.x += (dx / d) * this.speed * 1.25 * dt;
+        this.y += (dy / d) * this.speed * 0.85 * dt;
+      } else {
+        this.chasing = false;
+        this.x += this.dir * this.speed * 0.7 * dt;
+        if (this.x <= this.patrolMinX) this.dir = 1;
+        if (this.x >= this.patrolMaxX) this.dir = -1;
+        this.y += (this.homeY - this.y) * 2.5 * dt;
+      }
+    }
+  }
+
+  class EclipseGuardianBoss {
+    constructor(cfg) {
+      this.x = cfg.x;
+      this.y = cfg.y;
+      this.homeX = cfg.x;
+      this.homeY = cfg.y;
+      this.radius = 38;
+      this.shield = 3;
+      this.maxShield = 3;
+      this.active = false;
+      this.defeated = false;
+      this.hitCooldown = 0;
+      this.attackTimer = 2.4;
+      this.barrierTimer = 0;
+      this.projectiles = [];
+      this.phaseAngle = 0;
+    }
+
+    update(dt, player, umbraZones) {
+      if (!this.active || this.defeated) return;
+      this.phaseAngle += dt * 1.3;
+      if (this.hitCooldown > 0) this.hitCooldown -= dt;
+
+      // Move smoothly across dark sky arena
+      this.x = this.homeX + Math.sin(this.phaseAngle) * 140;
+      this.y = this.homeY + Math.cos(this.phaseAngle * 1.6) * 55;
+
+      // Toggle temporary boss shadow barriers periodically
+      this.barrierTimer += dt;
+      const barrierPeriod = 6.5;
+      const barrierActive = (this.barrierTimer % barrierPeriod) > 3.8;
+      for (const u of umbraZones) {
+        if (u.bossBarrier) {
+          u.disabled = !barrierActive;
+        }
+      }
+
+      // Fire shadow orbs at player
+      this.attackTimer -= dt;
+      if (this.attackTimer <= 0) {
+        this.attackTimer = Math.max(1.5, 2.8 - (3 - this.shield) * 0.35);
+        const px = player.x + player.w * 0.5;
+        const py = player.y + player.h * 0.5;
+        const dx = px - this.x;
+        const dy = py - this.y;
+        const d = Math.hypot(dx, dy) || 1;
+        const spd = 210 + (3 - this.shield) * 30;
+        this.projectiles.push({
+          x: this.x,
+          y: this.y,
+          vx: (dx / d) * spd,
+          vy: (dy / d) * spd,
+          radius: 9,
+          life: 4.5
+        });
+      }
+
+      // Update projectiles
+      for (let i = this.projectiles.length - 1; i >= 0; i--) {
+        const pr = this.projectiles[i];
+        pr.x += pr.vx * dt;
+        pr.y += pr.vy * dt;
+        pr.life -= dt;
+        if (pr.life <= 0) {
+          this.projectiles.splice(i, 1);
+        }
+      }
+    }
+  }
+
+  const api = {
+    Player,
+    ParticleSystem,
+    ShadowStalker,
+    EclipseGuardianBoss
+  };
+
+  if (typeof window !== 'undefined') {
+    window.Entities = api;
+  }
+  if (typeof module !== 'undefined') {
+    module.exports = api;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
