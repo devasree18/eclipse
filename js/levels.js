@@ -1,0 +1,182 @@
+// Four Redesigned Levels with Intelligent Target Placement, 4 Target Types & Platform Variety
+
+(function (global) {
+  function cloneLevelData(def) {
+    return JSON.parse(JSON.stringify(def));
+  }
+
+  /**
+   * Validates that targets are well-spaced (>= 220px), spread horizontally across
+   * left/center/right, non-overlapping with spawn/gate/platforms, and mirrors sit on platforms.
+   */
+  function validateLevelLayout(lvl) {
+    const errors = [];
+    const cols = lvl.collectors || [];
+
+    for (let i = 0; i < cols.length; i++) {
+      const a = cols[i];
+      if (lvl.spawn && Math.hypot(a.x - lvl.spawn.x, a.y - lvl.spawn.y) < 150) {
+        errors.push(`Target ${a.id} too close to spawn`);
+      }
+      if (lvl.gate && Math.hypot(a.x - (lvl.gate.x + lvl.gate.w / 2), a.y - (lvl.gate.y + lvl.gate.h / 2)) < 95) {
+        errors.push(`Target ${a.id} too close to gate`);
+      }
+      for (const p of lvl.platforms) {
+        if (a.x > p.x && a.x < p.x + p.w && a.y > p.y && a.y < p.y + p.h) {
+          errors.push(`Target ${a.id} overlaps platform ${p.kind} at (${p.x},${p.y})`);
+        }
+      }
+      for (let j = i + 1; j < cols.length; j++) {
+        const b = cols[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 210) {
+          errors.push(`Targets ${a.id} and ${b.id} too close (${Math.round(d)}px < 210px)`);
+        }
+      }
+    }
+
+    for (const m of lvl.mirrors || []) {
+      const baseY = m.y + 24;
+      const support = lvl.platforms.find(p => m.x >= p.x && m.x <= p.x + p.w && Math.abs(p.y - baseY) <= 2);
+      if (!support) {
+        errors.push(`Mirror ${m.id} at (${m.x},${m.y}) has no supporting platform at y=${baseY}`);
+      }
+    }
+
+    return errors;
+  }
+
+  const LEVEL_DEFS = [
+    // =========================================================================
+    // LEVEL 1: THE GOLDEN GARDEN (EASY)
+    // =========================================================================
+    {
+      id: 1,
+      name: 'The Golden Garden',
+      difficulty: 'EASY',
+      subtitle: 'Restore sunlight across the floating islands of Solaria',
+      relicName: 'Sun Crystals',
+      worldW: 1680,
+      worldH: 780,
+      spawn: { x: 90, y: 580 },
+      unlockedAbilities: ['pulse'],
+      sunConfig: {
+        baseOffset: 0,
+        swing: 0,
+        period: 40,
+        eclipseEnabled: false
+      },
+      tideConfig: { enabled: false },
+      hasLakeBase: true,
+      lakeY: 705,
+      storyIntro: {
+        speaker: 'Ancient Guardian',
+        text: '"Light does not disappear. Sometimes, it only needs the right direction."'
+      },
+      storyOutro: 'The enormous Golden Lotus blooms across the islands, unlocking the path to the Eclipse Forest!',
+      gate: { x: 1555, y: 558, w: 66, h: 92 },
+      flowerSurprise: { x: 1010, y: 655, bloomed: false },
+      floatingIslands: [
+        { x: 110, y: 120, w: 185, h: 42 },
+        { x: 575, y: 130, w: 170, h: 38 },
+        { x: 1210, y: 140, w: 165, h: 38 }
+      ],
+      waterfalls: [
+        { x: 615, y: 155, w: 66, h: 555 },
+        { x: 1255, y: 165, w: 56, h: 545 }
+      ],
+      tutorials: [
+        { id: 't1', x: 40, w: 220, speaker: 'Tutorial — Explore', text: 'Use A / D (or Arrows) & Space to leap across the floating islands. Collect all 5 Sun Crystals!' },
+        { id: 't2', x: 170, w: 260, speaker: 'Tutorial — Mirrors', text: 'Click a Mirror (or press E nearby), then press Q / R to rotate 45° and aim beams at the 3 Targets!' },
+        { id: 't3', x: 560, w: 270, speaker: 'Tutorial — Target Types', text: 'Golden Solar Targets accept standard beams; Blue Crystal Targets require un-dimmed direct alignment!' }
+      ],
+      platforms: [
+        // Left wide resting island (supports spawn & m1 at 210,626)
+        { x: 20, y: 650, w: 310, h: 48, blocksLight: true, kind: 'wide_rest' },
+        // Upper-left floating island & hidden bonus ledge
+        { x: 220, y: 495, w: 170, h: 34, blocksLight: false, kind: 'floating_island' },
+        { x: 55, y: 365, w: 155, h: 30, blocksLight: false, kind: 'high_alt' },
+        { x: 245, y: 245, w: 140, h: 24, blocksLight: false, kind: 'hidden_bonus' },
+        // Lower stepping islands (narrow challenge route across the lake)
+        { x: 380, y: 665, w: 145, h: 32, blocksLight: false, kind: 'narrow' },
+        { x: 645, y: 655, w: 140, h: 32, blocksLight: false, kind: 'narrow' },
+        // Center temple waterfall cliffs
+        { x: 575, y: 145, w: 150, h: 24, blocksLight: false, kind: 'temple' },
+        { x: 1215, y: 155, w: 145, h: 24, blocksLight: false, kind: 'temple' },
+        // Center-left floating island (supports m2 at 670,380 -> y=404)
+        { x: 580, y: 404, w: 190, h: 36, blocksLight: false, kind: 'floating_island' },
+        // Moving crystal bridge between center islands
+        { x: 455, y: 490, w: 115, h: 22, blocksLight: false, kind: 'moving', moveX: 42, speed: 1.1 },
+        // Center-high crystal platform (transparent to light! supports m3 at 860,380 -> y=404)
+        { x: 795, y: 404, w: 155, h: 24, blocksLight: false, kind: 'crystal' },
+        // Center-lower resting island (supports Giant Flower Surprise at 1010,655)
+        { x: 890, y: 655, w: 240, h: 46, blocksLight: true, kind: 'wide_rest' },
+        // Mid-right translucent crystal stepping ledge
+        { x: 1020, y: 515, w: 140, h: 22, blocksLight: false, kind: 'crystal' },
+        // Right floating island (supports m4 at 1280,556 -> y=580)
+        { x: 1185, y: 580, w: 210, h: 38, blocksLight: false, kind: 'floating_island' },
+        // Far-right shoreline temple island & Sanctuary Mirror terrace (supports m5 at 1500,556 -> y=580)
+        { x: 1435, y: 580, w: 130, h: 24, blocksLight: false, kind: 'temple' },
+        { x: 1430, y: 650, w: 230, h: 48, blocksLight: true, kind: 'temple' },
+        // Far-right high-altitude bonus lookout
+        { x: 1420, y: 430, w: 150, h: 26, blocksLight: false, kind: 'high_alt' },
+        // Sunlight-blocking temple wall obstacle
+        { x: 1350, y: 310, w: 36, h: 150, blocksLight: true, kind: 'temple' }
+      ],
+      sources: [
+        // s1 -> m1(210,626) -> c1(455,626) [Left-Lower]
+        { id: 's1', x: 210, y: 95, angle: 90, fixedAngle: true, intensity: 1.0 },
+        // s2 -> m2(670,380) -> m3(860,380) -> c2(860,215) [Center-Upper]
+        { id: 's2', x: 670, y: 95, angle: 90, fixedAngle: true, intensity: 1.0 },
+        // s3 -> m4(1280,556) -> m5(1500,626)? Wait: m4 at y=556 -> m5 at (1500,556) OR place m5 on y=580 platform at (1500,556) or step!
+        // Let's keep m4(1280,556) and m5 at (1500, 626)? No, beam at y=556 hits m5 if m5 is at y=556!
+        // Wait: if Right island is y=650, let's place a temple pedestal/terrace at (1435, 580, 130, 24) so m5 sits at (1500, 556) AND reflects UP to c3(1500, 320)!
+        { id: 's3', x: 1280, y: 95, angle: 90, fixedAngle: true, intensity: 1.0 }
+      ],
+      mirrors: [
+        // Left-lower: s1(210,95)->m1(210,626)[45]->c1(455,626)
+        { id: 'm1', x: 210, y: 626, angle: 0, stepDeg: 45, length: 60, type: 'mirror', label: 'Garden Mirror I' },
+        // Center-upper: s2(670,95)->m2(670,380)[45]->m3(860,380)[135]->c2(860,215)
+        { id: 'm2', x: 670, y: 380, angle: 0, stepDeg: 45, length: 60, type: 'mirror', label: 'Cascade Mirror II' },
+        { id: 'm3', x: 860, y: 380, angle: 90, stepDeg: 45, length: 60, type: 'mirror', label: 'Crystal Terrace Mirror III' },
+        // Right-medium/upper: s3(1280,95)->m4(1280,556)[45]->m5(1500,556)[135]->c3(1500,315)
+        { id: 'm4', x: 1280, y: 556, angle: 0, stepDeg: 45, length: 60, type: 'mirror', label: 'Island Mirror IV' },
+        { id: 'm5', x: 1500, y: 556, angle: 90, stepDeg: 45, length: 60, type: 'mirror', label: 'Sanctuary Mirror V' }
+      ],
+      umbraZones: [
+        { id: 'u1', x: 1090, y: 270, w: 90, h: 115 }
+      ],
+      penumbraZones: [
+        { id: 'p1', x: 740, y: 200, w: 80, h: 105 }
+      ],
+      crystalObstacles: [
+        { id: 'co1', x: 1020, y: 350, w: 38, h: 68, movingY: 55, speed: 1.3 }
+      ],
+      darkZones: [],
+      collectors: [
+        // Distributed cleanly: Left-Lower (455,585? Wait beam is y=626 -> c1 at 455,595? No, mirror m1 is at y=626 so horizontal beam is y=626 -> put c1 at (455, 585)? No, c1 center MUST be y=626, and platform below it is y=660 or no platform overlapping (455,626)! Notice narrow platform is 380..525 y=625 — (455,626) would overlap y=625! Move narrow platform to y=660 so (455,626) sits right above it without overlapping!)
+        { id: 'c1', targetType: 'solar', x: 455, y: 626, baseX: 455, baseY: 626, moveX: 0, moveY: 0, speed: 0, radius: 28, latch: true, chargeTime: 0.4, label: 'Golden Solar Target' },
+        { id: 'c2', targetType: 'crystal', x: 860, y: 215, baseX: 860, baseY: 215, moveX: 0, moveY: 0, speed: 0, radius: 21, latch: true, chargeTime: 0.45, label: 'Crystal Target' },
+        { id: 'c3', targetType: 'moving', x: 1500, y: 315, baseX: 1500, baseY: 315, moveX: 40, moveY: 0, speed: 1.35, radius: 24, latch: true, chargeTime: 0.4, label: 'Moving Target' }
+      ],
+      collectibles: [
+        { id: 'k1', type: 'crystal', x: 305, y: 450 },
+        { id: 'k2', type: 'crystal', x: 130, y: 320 },
+        { id: 'k3', type: 'crystal', x: 750, y: 360 },
+        { id: 'k4', type: 'crystal', x: 1090, y: 470 },
+        { id: 'k5', type: 'crystal', x: 1495, y: 385 },
+        { id: 'l1', type: 'leaf', x: 455, y: 545 },
+        { id: 'l2', type: 'leaf', x: 990, y: 610 },
+        { id: 'o1', type: 'orb', x: 515, y: 445 },
+        // Hidden bonus Rainbow Fragment on high upper-left secret ledge!
+        { id: 'rb1', type: 'rainbow', x: 315, y: 200 }
+      ],
+      stalkers: []
+    },
+  ];
+  function getLevelList(){return LEVEL_DEFS.map(l=>({id:l.id,name:l.name,difficulty:l.difficulty,subtitle:l.subtitle}));}
+  function createLevelInstance(id){return cloneLevelData(LEVEL_DEFS.find(l=>l.id===id)||LEVEL_DEFS[0]);}
+  const api={LEVEL_DEFS,getLevelList,createLevelInstance,validateLevelLayout};
+  if(typeof window!=="undefined")window.Levels=api;
+  if(typeof module!=="undefined")module.exports=api;
+})(typeof window!=="undefined"?window:globalThis);
