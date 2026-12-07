@@ -173,6 +173,120 @@
       ],
       stalkers: []
     },
+
+    // =========================================================================
+    // LEVEL 2: THE ECLIPSE FOREST (MEDIUM)
+    // =========================================================================
+    {
+      id: 2,
+      name: 'The Eclipse Forest',
+      difficulty: 'MEDIUM',
+      subtitle: 'Chain sunlight through ancient canopy islands and eclipse windows',
+      relicName: 'Forest Seeds',
+      worldW: 1750,
+      worldH: 800,
+      spawn: { x: 85, y: 615 },
+      unlockedAbilities: ['pulse', 'dash'],
+      sunConfig: {
+        baseOffset: 0,
+        swing: 6,
+        period: 24,
+        eclipseEnabled: true,
+        eclipseEvery: 18,
+        eclipseDuration: 7.0
+      },
+      tideConfig: { enabled: false },
+      hasLakeBase: false,
+      storyIntro: {
+        speaker: 'Forest Spirit',
+        text: 'Dark Purple Eclipse Targets only awaken during the Eclipse Window! Use Light Pulse (1/F) to reveal hidden mirrors and stun Shadow Stalkers.'
+      },
+      storyOutro: 'Emerald and golden light reclaims the forest canopy. Ahead lies the ancient Tidal Observatory!',
+      gate: { x: 1630, y: 588, w: 66, h: 92 },
+      floatingIslands: [
+        { x: 140, y: 120, w: 175, h: 36 },
+        { x: 860, y: 125, w: 185, h: 36 },
+        { x: 1410, y: 130, w: 175, h: 36 }
+      ],
+      waterfalls: [
+        { x: 910, y: 155, w: 50, h: 545 }
+      ],
+      platforms: [
+        // Varied multi-height forest platforms
+        { x: 20, y: 680, w: 320, h: 46, blocksLight: true, kind: 'wide_rest' },
+        { x: 140, y: 580, w: 175, h: 28, blocksLight: false, kind: 'floating_island' },
+        { x: 375, y: 580, w: 230, h: 32, blocksLight: false, kind: 'floating_island' },
+        { x: 290, y: 465, w: 145, h: 24, blocksLight: false, kind: 'narrow' },
+        { x: 455, y: 350, w: 185, h: 28, blocksLight: false, kind: 'floating_island' },
+        // Center crystal & temple bridges
+        { x: 690, y: 525, w: 165, h: 24, blocksLight: false, kind: 'crystal' },
+        { x: 860, y: 350, w: 200, h: 28, blocksLight: false, kind: 'temple' },
+        { x: 750, y: 675, w: 340, h: 46, blocksLight: true, kind: 'wide_rest' },
+        // Moving canopy platform
+        { x: 1120, y: 520, w: 130, h: 22, blocksLight: false, kind: 'moving', moveX: 48, speed: 1.2 },
+        // Right forest terraces & hidden upper-right bonus alcove
+        { x: 1345, y: 540, w: 210, h: 32, blocksLight: false, kind: 'floating_island' },
+        { x: 1475, y: 680, w: 255, h: 46, blocksLight: true, kind: 'temple' },
+        { x: 1245, y: 245, w: 160, h: 24, blocksLight: false, kind: 'high_alt' },
+        { x: 1490, y: 215, w: 190, h: 24, blocksLight: false, kind: 'hidden_bonus' },
+        // Sunlight-blocking ancient trunk
+        { x: 675, y: 550, w: 46, h: 165, blocksLight: true, kind: 'temple' }
+      ],
+      sources: [
+        { id: 's1', x: 220, y: 95, angle: 90, fixedAngle: false, intensity: 1.0 },
+        { id: 's2', x: 1460, y: 95, angle: 90, fixedAngle: false, intensity: 1.0 }
+      ],
+      mirrors: [
+        // Chain 1: s1(220,95) -> m1(220,556)[45] -> m2(540,596)? Keep m1 and m2 at SAME y=596 on ground/wide islands? Wait: m1 on (140,580) -> y=556; m2 on (375,620) -> y=596! Let's align m2's island to y=580 so m1->m2 is flat horizontal!
+        { id: 'm1', x: 220, y: 556, angle: 0, stepDeg: 45, length: 62, type: 'mirror', label: 'Canopy Mirror I' },
+        { id: 'm2', x: 540, y: 556, angle: 0, stepDeg: 45, length: 62, type: 'mirror', label: 'Hollow Mirror II' },
+        // m3 hidden on (455,350) -> y=326: reflects UP(0,-1) -> RIGHT(1,0) [135] to m4(960,326) -> [45] DOWN to c1(960,615)!
+        { id: 'm3', x: 540, y: 326, angle: 90, stepDeg: 45, length: 62, type: 'mirror', hidden: true, revealed: false, label: 'Hidden Tree Mirror' },
+        { id: 'm4', x: 960, y: 326, angle: 45, stepDeg: 45, length: 62, type: 'mirror', label: 'Crown Mirror IV' },
+        // Chain 2: s2(1460,95) -> m5(1460,516)[135] -> LEFT to c2(1210,516) OR [135] -> splitter? Wait: let's add c3 (Eclipse Target) at Far-Right or Upper-Left!
+        // Let's use s2(1460,95) -> s_split(1460,516) [type:'splitter', angle:135]: reflected LEFT->c2(1210,516), transmitted DOWN->c3(1460,625)?? No, c3 at 1460,625 is close to 1460,516 (109px < 210px)!
+        // Instead: m5(1460,516)[135] -> LEFT to s_split2(1210,326)? No, m5 at y=516 shoots LEFT to c2(1195,516) [Moving Target], AND m3(540,326)[45] shoots LEFT to c3(295, 326) [Eclipse Target, Left-Upper]!
+        // Wait: if m3 shoots RIGHT to c1, it can't shoot LEFT to c3 unless m3 is a SPLITTER or player switches m3 after c1 latches!
+        // Since c1 LATCHES once charged, rotating m3 from 135° (charges c1 via m4) to 45° (charges c3 at 295,326 during Eclipse Window) is AWESOME multi-step gameplay!
+        { id: 'm5', x: 1460, y: 516, angle: 0, stepDeg: 45, length: 62, type: 'mirror', label: 'Beacon Mirror V' }
+      ],
+      umbraZones: [
+        { id: 'u1', x: 1055, y: 365, w: 85, h: 80 },
+        { id: 'u2', x: 645, y: 140, w: 68, h: 110, movingY: 75, speed: 1.1 }
+      ],
+      penumbraZones: [
+        { id: 'p1', x: 350, y: 400, w: 100, h: 85 },
+        { id: 'p2', x: 1290, y: 365, w: 90, h: 85 }
+      ],
+      crystalObstacles: [
+        { id: 'co1', x: 1320, y: 390, w: 36, h: 65, movingY: 50, speed: 1.2 }
+      ],
+      darkZones: [
+        { id: 'dz1', x: 380, y: 530, w: 280, h: 160 },
+        { id: 'dz2', x: 1240, y: 150, w: 440, h: 170 }
+      ],
+      collectors: [
+        // Distributed: Left-Upper (295,326), Center-Lower (960,615), Right-Mid (1195,516 -> wait 1195 vs 960 is 255px!)
+        { id: 'c1', targetType: 'crystal', x: 960, y: 615, baseX: 960, baseY: 615, moveX: 0, moveY: 0, speed: 0, radius: 22, latch: true, chargeTime: 0.4, label: 'Center Crystal Beacon' },
+        { id: 'c2', targetType: 'moving', x: 1235, y: 516, baseX: 1235, baseY: 516, moveX: 36, moveY: 0, speed: 1.6, erratic: true, radius: 25, latch: true, chargeTime: 0.4, label: 'East Moving Beacon' },
+        { id: 'c3', targetType: 'eclipse', x: 295, y: 326, baseX: 295, baseY: 326, moveX: 0, moveY: 0, speed: 0, radius: 24, latch: true, chargeTime: 0.35, label: 'West Eclipse Target' }
+      ],
+      collectibles: [
+        { id: 'k1', type: 'seed', x: 255, y: 535 },
+        { id: 'k2', type: 'seed', x: 500, y: 305 },
+        { id: 'k3', type: 'seed', x: 775, y: 480 },
+        { id: 'k4', type: 'seed', x: 1470, y: 495 },
+        { id: 'l1', type: 'leaf', x: 360, y: 420 },
+        { id: 'l2', type: 'leaf', x: 1005, y: 305 },
+        { id: 'o1', type: 'orb', x: 780, y: 630 },
+        { id: 'rn1', type: 'rune', x: 1325, y: 200 },
+        { id: 'rb1', type: 'rainbow', x: 1590, y: 170, requiresRune: 'rn1' }
+      ],
+      stalkers: [
+        { id: 'st1', x: 500, y: 550, patrolMinX: 390, patrolMaxX: 590, speed: 95 },
+        { id: 'st2', x: 1540, y: 175, patrolMinX: 1490, patrolMaxX: 1650, speed: 105 }
+      ]
+    },
   ];
   function getLevelList(){return LEVEL_DEFS.map(l=>({id:l.id,name:l.name,difficulty:l.difficulty,subtitle:l.subtitle}));}
   function createLevelInstance(id){return cloneLevelData(LEVEL_DEFS.find(l=>l.id===id)||LEVEL_DEFS[0]);}
