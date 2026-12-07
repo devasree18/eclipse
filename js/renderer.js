@@ -150,6 +150,115 @@
       const camY = state.camera.y;
 
       // 1. Sky & Parallax Background (screen space)
+      this._drawSkyAndBackdrop(ctx, vw, vh, state, camX);
+
+      ctx.save();
+      ctx.scale(scale, scale);
+      ctx.translate(-camX + state.shakeX, -camY + state.shakeY);
+
+      // 2. Distant Floating Islands (inspired by Solaria sky temples) & Waterfalls
+      if (lvl.floatingIslands) {
+        for (const isl of lvl.floatingIslands) {
+          this._drawFloatingIsland(ctx, isl, lvl.id, state.time);
+        }
+      }
+      if (lvl.waterfalls) {
+        for (const wf of lvl.waterfalls) {
+          this._drawWaterfall(ctx, wf, state.time);
+        }
+      }
+
+      if (lvl.darkZones) {
+        for (const dz of lvl.darkZones) {
+          this._drawDarkZone(ctx, dz, state.time);
+        }
+      }
+
+      // 3. Lake Base (Level 1) & Level Landmarks
+      if (lvl.hasLakeBase) {
+        this._drawLakeAndFish(ctx, lvl.worldW, lvl.worldH, lvl.lakeY || 705, state.time);
+      }
+      if (lvl.id === 1 && lvl.flowerSurprise) {
+        this._drawGiantFlower(ctx, lvl.flowerSurprise, state.time);
+      }
+      if (lvl.id === 3 && lvl.celestialClock) {
+        this._drawCelestialClock(ctx, lvl.celestialClock, state.time, state.countdownActive);
+      }
+      if (lvl.id === 4) {
+        this._drawMasterTower(ctx, state);
+      }
+
+      // 4. Platforms
+      for (const p of lvl.platforms) {
+        this._drawPlatform(ctx, p, lvl.id, state.time);
+      }
+
+      // 5. Moving Crystal Obstacles, Penumbra & Umbra Zones
+      for (const co of lvl.crystalObstacles || []) {
+        this._drawCrystalObstacle(ctx, co, state.time);
+      }
+      for (const p of lvl.penumbraZones) {
+        if (!p.disabled) this._drawPenumbra(ctx, p, state.time);
+      }
+      for (const u of lvl.umbraZones) {
+        if (!u.disabled) this._drawUmbra(ctx, u, state.time);
+      }
+
+      // 6. Ancient Solar Gate
+      if (lvl.gate) {
+        this._drawGate(ctx, lvl.gate, state.gateOpen, state.time);
+      }
+
+      // 7. Solar Sources
+      for (const s of lvl.sources) {
+        this._drawSource(ctx, s, state);
+      }
+
+      // 8. Mirror Vision Preview (if active)
+      if (state.player.visionTimer > 0 && state.previewSegments) {
+        this._drawPreviewBeams(ctx, state.previewSegments, state.time);
+      }
+
+      // 9. Active Sunlight Beams + Impact Feedback
+      if (state.rayResult && state.rayResult.segments) {
+        this._drawBeams(ctx, state.rayResult.segments, state.time);
+      }
+      if (state.rayResult && state.rayResult.impacts) {
+        this._drawImpacts(ctx, state.rayResult.impacts, state.time);
+      }
+
+      // 10. Collectors / 4 Distinct Target Types
+      for (const c of lvl.collectors) {
+        if (!c.disabled) this._drawCollector(ctx, c, state.time, state.nextExpectedOrder, state.isEclipseWindow);
+      }
+
+      // 11. Heliostat Mirrors & Splitters
+      for (const m of lvl.mirrors) {
+        if (m.hidden && !m.revealed) {
+          this._drawHiddenMirrorShimmer(ctx, m, state.time);
+          continue;
+        }
+        const isSel = state.selectedMirrorId === m.id;
+        const isLit = state.rayResult && state.rayResult.litMirrorIds.has(m.id);
+        this._drawMirror(ctx, m, isSel, isLit, state.settings.showAngles, state.time);
+      }
+
+      // 12. Collectibles
+      for (const item of lvl.collectibles) {
+        if (!item.collected) {
+          this._drawCollectible(ctx, item, state.time, state.collectedRunes);
+        }
+      }
+
+      // 13. Shadow Stalkers & Eclipse Guardian Boss
+      for (const st of state.stalkers) {
+        this._drawShadowStalker(ctx, st, state.time);
+      }
+      if (state.boss && state.boss.active && !state.boss.defeated) {
+        this._drawBoss(ctx, state.boss, state.time);
+      }
+
+      // 14. Player (Sun Guardian — Boy or Girl)
   }
   if (typeof window !== "undefined") window.GameRenderer = GameRenderer;
 })(typeof window !== "undefined" ? window : globalThis);
