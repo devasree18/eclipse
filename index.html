@@ -54,6 +54,75 @@
       <div class="panel-wide char-panel">
         <div class="panel-header">
           <div>
+            <h2>Choose Your Sun Guardian</h2>
+            <p class="panel-subtitle">Select your hero to embark on the journey across Solaria</p>
+          </div>
+          <button id="btn-char-back" class="btn btn-ghost">← Back</button>
+        </div>
+
+        <div class="character-grid">
+          <div class="char-card selected" data-char="boy" id="card-char-boy">
+            <div class="char-stage char-stage-boy">
+              <canvas id="char-preview-boy" width="240" height="270"></canvas>
+              <span class="char-badge">BOY GUARDIAN</span>
+            </div>
+            <div class="char-info">
+              <h3>Kai — Solar Scout</h3>
+              <p>Agile explorer in a cobalt-blue solar hoodie with cyan pulse gauntlets and sun-crest pack.</p>
+              <div class="char-traits">
+                <span>⚡ Agile Explorer</span>
+                <span>☀ Blue Solar Crest</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="char-card" data-char="girl" id="card-char-girl">
+            <div class="char-stage char-stage-girl">
+              <canvas id="char-preview-girl" width="240" height="270"></canvas>
+              <span class="char-badge girl">GIRL GUARDIAN</span>
+            </div>
+            <div class="char-info">
+              <h3>Lyra — Lightweaver</h3>
+              <p>Fearless navigator in a golden-amber solar jacket with ribbon ponytail and radiant cyan gauntlets.</p>
+              <div class="char-traits">
+                <span>✨ Radiant Tactician</span>
+                <span>🌟 Amber Sun Belt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="char-footer">
+          <button id="btn-char-confirm" class="btn btn-primary btn-lg">
+            ☀ Start Adventure as <span id="char-confirm-name">Kai</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LEVEL SELECT ================= -->
+    <section id="screen-levels" class="screen">
+      <div class="panel-wide">
+        <div class="panel-header">
+          <div>
+            <h2>Region Selection</h2>
+            <p class="panel-subtitle">Travel across the four regions of Solaria to repair the heliostat network</p>
+          </div>
+          <button id="btn-levels-back" class="btn btn-ghost">← Back</button>
+        </div>
+        <div id="level-cards-grid" class="level-cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= INSTRUCTIONS ================= -->
+    <section id="screen-instructions" class="screen">
+      <div class="panel-wide scrollable">
+        <div class="panel-header">
+          <div>
+            <h2>Sun Guardian's Codex</h2>
+            <p class="panel-subtitle">Master light, shadow, tides, and ancient mirrors</p>
+          </div>
+          <button id="btn-instructions-back" class="btn btn-ghost">← Back</button>
   </div>
 </body>
 </html>
