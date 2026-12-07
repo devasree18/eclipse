@@ -389,10 +389,132 @@
       ],
       stalkers: []
     },
+
+    // =========================================================================
+    // LEVEL 4: THE FINAL ECLIPSE (EXPERT) — 4 PHASES + BOSS + DUAL ENDINGS
+    // =========================================================================
+    {
+      id: 4,
+      name: 'The Final Eclipse',
+      difficulty: 'EXPERT',
+      subtitle: 'Defeat the Eclipse Guardian and restore the Master Heliostat',
+      relicName: 'Solar Fragments',
+      worldW: 1850,
+      worldH: 840,
+      spawn: { x: 85, y: 550 },
+      unlockedAbilities: ['pulse', 'dash', 'vision', 'shield'],
+      isFinalBossLevel: true,
+      sunConfig: {
+        baseOffset: 0,
+        swing: 4,
+        period: 26,
+        eclipseEnabled: true,
+        eclipseEvery: 16,
+        eclipseDuration: 7.0
+      },
+      tideConfig: { enabled: false },
+      storyIntro: {
+        speaker: 'Solaria Core',
+        text: 'PHASE 1 — THE SHATTERED SKY: Gather 5 Solar Fragments and align Sky Relay (Crystal) to breach the Eclipse Temple!'
+      },
+      storyOutro: 'Light floods across the shattered sky once more!',
+      gate: null,
+      floatingIslands: [
+        { x: 120, y: 125, w: 180, h: 36 },
+        { x: 760, y: 125, w: 180, h: 36 },
+        { x: 1470, y: 125, w: 190, h: 36 }
+      ],
+      platforms: [
+        { x: 20, y: 620, w: 300, h: 34, blocksLight: true, kind: 'temple' },
+        { x: 260, y: 495, w: 130, h: 22, blocksLight: false, kind: 'crystal' },
+        { x: 380, y: 620, w: 240, h: 28, blocksLight: false, kind: 'floating_island' },
+        { x: 420, y: 390, w: 200, h: 24, blocksLight: false, kind: 'high_alt' },
+        { x: 645, y: 420, w: 115, h: 22, blocksLight: false, kind: 'narrow' },
+        { x: 700, y: 520, w: 260, h: 26, blocksLight: false, kind: 'floating_island' },
+        { x: 750, y: 320, w: 200, h: 24, blocksLight: false, kind: 'crystal' },
+        { x: 990, y: 620, w: 400, h: 32, blocksLight: true, kind: 'temple' },
+        { x: 1030, y: 520, w: 180, h: 24, blocksLight: false, kind: 'floating_island' },
+        { x: 1030, y: 390, w: 160, h: 22, blocksLight: false, kind: 'high_alt' },
+        { x: 1430, y: 600, w: 350, h: 34, blocksLight: true, kind: 'temple' },
+        { x: 1650, y: 500, w: 120, h: 22, blocksLight: false, kind: 'narrow' },
+        { x: 1450, y: 410, w: 190, h: 24, blocksLight: false, kind: 'floating_island' },
+        { x: 640, y: 720, w: 720, h: 28, blocksLight: false, kind: 'wide_rest' }
+      ],
+      sources: [
+        { id: 's1', x: 210, y: 95, angle: 90, fixedAngle: false, intensity: 1.0 },
+        { id: 's2', x: 850, y: 95, angle: 90, fixedAngle: false, intensity: 1.0 },
+        { id: 's3', x: 1560, y: 95, angle: 90, fixedAngle: false, intensity: 1.0 }
+      ],
+      mirrors: [
+        { id: 'm1', x: 210, y: 596, angle: 0, stepDeg: 45, length: 62, type: 'mirror', label: 'Sky Mirror I' },
+        { id: 'm2', x: 520, y: 596, angle: 0, stepDeg: 45, length: 62, type: 'mirror', label: 'Sky Mirror II' },
+        { id: 's1_split', x: 850, y: 496, angle: 0, stepDeg: 45, length: 62, type: 'splitter', label: 'Eclipse Prism Splitter' },
+        { id: 'm3', x: 1120, y: 496, angle: 0, stepDeg: 45, length: 62, type: 'mirror', label: 'Eclipse Ring Mirror' },
+        { id: 'm4', x: 1120, y: 596, angle: 90, stepDeg: 45, length: 60, type: 'mirror', label: 'Sanctum Mirror' },
+        { id: 'm5', x: 1560, y: 386, angle: 0, stepDeg: 45, length: 64, type: 'mirror', label: 'Guardian Strike Mirror' },
+        { id: 'm_master', x: 1720, y: 576, angle: 0, stepDeg: 45, length: 70, type: 'mirror', isMaster: true, lockedUntilPhase: 4, label: 'Master Heliostat' }
+      ],
+      sourcesExtraPhase4: { id: 's4', x: 1720, y: 95, angle: 90, fixedAngle: true, intensity: 1.0 },
+      umbraZones: [
+        { id: 'u1', x: 340, y: 260, w: 46, h: 165, movingY: 100, speed: 1.4 },
+        { id: 'ub1', x: 1440, y: 260, w: 34, h: 175, bossBarrier: true, disabled: true }
+      ],
+      penumbraZones: [
+        { id: 'p1', x: 640, y: 420, w: 85, h: 120 }
+      ],
+      crystalObstacles: [],
+      darkZones: [
+        { id: 'dz1', x: 1020, y: 180, w: 440, h: 300 }
+      ],
+      collectors: [
+        { id: 'c1', targetType: 'crystal', phase: 1, x: 520, y: 260, baseX: 520, baseY: 260, moveX: 0, moveY: 0, speed: 0, radius: 22, latch: true, chargeTime: 0.35, label: 'Sky Relay (Crystal)' },
+        { id: 'e1', targetType: 'eclipse', phase: 2, x: 850, y: 675, baseX: 850, baseY: 675, moveX: 0, moveY: 0, speed: 0, radius: 25, latch: true, chargeTime: 0.35, disabled: true, label: 'Eclipse Receiver I' },
+        { id: 'e2', targetType: 'moving', phase: 2, x: 1120, y: 245, baseX: 1120, baseY: 245, moveX: 35, moveY: 0, speed: 1.4, radius: 26, latch: true, chargeTime: 0.35, disabled: true, label: 'Eclipse Receiver II (Moving)' },
+        { id: 'e3', targetType: 'solar', phase: 2, x: 1270, y: 596, baseX: 1270, baseY: 596, moveX: 0, moveY: 24, speed: 1.6, radius: 28, latch: true, chargeTime: 0.35, disabled: true, label: 'Eclipse Receiver III (Solar)' },
+        { id: 'tower', targetType: 'solar', phase: 4, x: 1530, y: 576, baseX: 1530, baseY: 576, moveX: 0, moveY: 0, speed: 0, radius: 32, latch: true, chargeTime: 0.5, disabled: true, label: 'Central Solar Tower' }
+      ],
+      collectibles: [
+        { id: 'k1', type: 'fragment', x: 470, y: 575 },
+        { id: 'k2', type: 'fragment', x: 510, y: 345 },
+        { id: 'k3', type: 'fragment', x: 840, y: 275 },
+        { id: 'k4', type: 'fragment', x: 1110, y: 345 },
+        { id: 'k5', type: 'fragment', x: 1540, y: 365 },
+        { id: 'l1', type: 'leaf', x: 160, y: 575 },
+        { id: 'l2', type: 'leaf', x: 1200, y: 575 },
+        { id: 'o1', type: 'orb', x: 760, y: 475 },
+        { id: 'o2', type: 'orb', x: 1470, y: 555 },
+        { id: 'rb1', type: 'rainbow', x: 990, y: 675 }
+      ],
+      stalkers: [],
+      bossConfig: { x: 1260, y: 360 }
+    }
   ];
-  function getLevelList(){return LEVEL_DEFS.map(l=>({id:l.id,name:l.name,difficulty:l.difficulty,subtitle:l.subtitle}));}
-  function createLevelInstance(id){return cloneLevelData(LEVEL_DEFS.find(l=>l.id===id)||LEVEL_DEFS[0]);}
-  const api={LEVEL_DEFS,getLevelList,createLevelInstance,validateLevelLayout};
-  if(typeof window!=="undefined")window.Levels=api;
-  if(typeof module!=="undefined")module.exports=api;
-})(typeof window!=="undefined"?window:globalThis);
+
+  function getLevelList() {
+    return LEVEL_DEFS.map(l => ({
+      id: l.id,
+      name: l.name,
+      difficulty: l.difficulty,
+      subtitle: l.subtitle
+    }));
+  }
+
+  function createLevelInstance(levelId) {
+    const def = LEVEL_DEFS.find(l => l.id === levelId) || LEVEL_DEFS[0];
+    return cloneLevelData(def);
+  }
+
+  const api = {
+    LEVEL_DEFS,
+    getLevelList,
+    createLevelInstance,
+    validateLevelLayout
+  };
+
+  if (typeof window !== 'undefined') {
+    window.Levels = api;
+  }
+  if (typeof module !== 'undefined') {
+    module.exports = api;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
